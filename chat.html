@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rover · AI conversation</title>
+<style>body{max-width:760px;margin:3rem auto;padding:0 1rem;font:17px/1.6 system-ui;color:#173044}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5f8;padding:1rem;font:15px/1.6 monospace}h2{color:#08675d;font-size:1rem}</style>
+<h1>1 TB/day webhooks</h1>
+<p>29 December 2026 · Manually transcribed user and assistant messages through repository preparation. Original prompt formatting preserved as text. Excludes tool activity and subsequent handoff. <a href="README.md">Repository guide</a></p>
+<h2>User</h2>
+<pre>Pick one of these system design challenges:\
+\
+\
+1\)  1 TB/Day Webhooks: Catch 1 TB a day of incoming event pings, ignore duplicate retries so you don't process the same event twice, and save everything safely even if downstream services crash.\
+\
+\
+Rules &amp; Submission:\
+\
+\- Tools &amp; AI: Any setup is fine. You can use any AI, copilot, or chat interface.\
+\- Deliverable: A design document in Markdown, and the complete AI chat history (HTML format or chat public link) format inside a repository.\
+\- Deadline: Within 72 hours.\
+\- Review: If selected, we will set up a virtual meeting to walk through your AI history.\
+\
+Reply to let me know if you are in, and which problem you picked.
+
+
+
+so weneeed build thsi on advamce levcel so thsi the aassignmet for the coapnay
+
+#### Full-Stack Software Engineer
+
+No equity
+
+### About the job
+
+**Full-Stack Software Engineer (2+ YOE)**\
+**Company:** Rover\
+**Interview Process:** In-person / On-site only\
+**Setup:** In-Office | In-Person Interviews Only | Zero Fluff
+
+
+
+**Immediate Joiners Only**
+
+---
+
+### About Rover
+
+Rover (roverhq.ai) builds operational intelligence and cybersecurity products—including SIEM, Security Data Lake, and Database Activity Monitoring (DAM)—for users and AI agents. Our architecture separates storage from query compute, allowing security teams to retain, search, and analyze massive volumes of telemetry and database activity directly inside their own object storage. We are a fast-moving, engineering-first team looking for an ambitious fresher full-stack engineer who loves solving hard systems and data problems.
+
+---
+
+### What You’ll Do
+
+- **Build End-to-End Features:** Design, develop, and ship responsive user interfaces and high-performance backend services.
+- **Learn &amp; Work in a Modern Stack:** Write production backend services in **Rust** and build reactive frontends using **Svelte** (prior experience in these specific frameworks is not required—we will help you ramp up).
+- **Collaborate &amp; Iterate:** Work closely with founders and senior engineers to translate product ideas into clean, maintainable, and well-tested code.
+- **Debug &amp; Optimize:** Troubleshoot issues across the stack, improve application speed, and ensure system reliability.
+
+---
+
+### Who We’re Looking For
+
+- **Strong Fundamentals:** Solid grasp of data structures, algorithms, databases, REST/WebSocket APIs, and modern web architecture.
+- **Language-Agnostic Problem Solver:** Proficiency in **any** frontend framework/language (e.g., React, Vue, Angular, vanilla JS/TS) and **any** backend language (e.g., Node.js, Python, Go, Java, C++).
+- **Curiosity &amp; Adaptability:** Genuine excitement to learn **Rust** and **Svelte** on the job.
+- **Ownership Mindset:** Self-motivated and disciplined enough to thrive in a remote work environment.
+
+---
+
+### Good to Have (Not Mandatory)
+
+- Exposure to Rust, Svelte, or TypeScript.
+- Familiarity with Git, Docker, SQL/NoSQL databases, or cloud deployments.
+- Personal projects, open-source contributions, or hackathon builds you can walk us through.
+- Rover so the guy shared me the task for this so w eneed build a such way that will get sleecetd and make more relaibel and undertand make documenations in details as well&amp;#x20;
+- so will get seleevcted so nuild apowrful&amp;#x20;
+
+I strongly recommend **Option 2: 1 TB/Day Webhooks**.
+
+
+
+My recommendation
+
+**Problem 2 – High-Scale Webhook Ingestion System**
+
+
+
+### **Why this is the best choice**
+
+It aligns closely with RoverHQ's SIEM and security data platform, where handling large volumes of events reliably is critical.
+
+
+
+You can demonstrate your experience with Node.js, backend architecture, databases, queues and distributed systems.
+
+### **What you should cover in the design**
+
+1. **High-volume ingestion:** Handle 1 TB of incoming events per day.
+2. **Idempotency:** Prevent duplicate event processing during retries.
+3. **Message queues:** Use Kafka or similar for reliable event buffering.
+4. **Data storage:** Design durable storage with partitioning and retention.
+5. **Failure recovery:** Handle downstream service crashes without losing events.
+6. **Scalability:** Horizontal scaling, backpressure and load balancing.
+7. **Monitoring:** Track throughput, latency, failures and processing lag.
+
+so based on thsi so make pososibel and build this&amp;#x20;</pre>
+<h2>Assistant</h2>
+<p>I’ll check the repository, then build the Markdown design, a runnable failure-recovery demo, and an HTML record of this chat. I’ll use the challenge title because the two problem numbers conflict.</p>
+<h2>Assistant</h2>
+<p>The workspace was empty, so I initialized a local Git repository. I’ll use a transactional inbox as the durable queue. That lets the design answer a key interview question directly — what happens if the server commits an event and crashes before the sender gets a response?</p>
+<h2>Assistant</h2>
+<p>All five local tests passed. In one test, 100 concurrent attempts produced one accepted event and 99 duplicate responses. Another killed the worker mid-transaction and verified that recovery and replay incremented the counter only once. I’ll keep these results separate from the production capacity estimates.</p>
+<h2>Assistant</h2>
+<p>The design now covers capacity, retries, archival, failover and recovery. I’ll add the visible conversation to the HTML file, check the repository links and rerun the tests from a clean checkout.</p>
+</html>
