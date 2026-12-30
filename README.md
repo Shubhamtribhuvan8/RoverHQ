@@ -1,5 +1,5 @@
 # 1 TB/day webhooks
-**System design · Rover engineering exercise**  
+**System design · Rover engineering exercise**
 [Design and incident walkthrough](DESIGN.md) · [AI conversation](chat.html) · [Executable model](inbox.py) · [Tests](test_inbox.py)
 
 A sender times out. Did we lose its event? Retry with the same ID. Either the original transaction committed and returns a receipt, or the retry creates the first durable record. Downstream health never enters that decision.
